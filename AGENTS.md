@@ -37,7 +37,9 @@ use the editor.
 - Spatial rendering uses verified public elevation, mapped footprints and real LiDAR points; never relabel DEM samples as LiDAR or invent source classifications. Record every dataset and derivative in MEDIA_REGISTER.md.
 - Use demand rendering, capped pixel density and explicit camera buttons; terrain wheel events must not trap page scrolling. Dispose programmatic geometry and textures on unmount.
 - Comparison visuals must use the same source area or point set, with explicit labels; keep interpolation and coordinate transforms in src/lib/spatial-sample.ts and test them.
-- Until original enquiry source is supplied, link to the existing enquiry page explicitly rather than presenting a non-delivering local form.
+- Enquiries use direct email/phone channels (EnquiryChannels in src/components/site/legal.tsx); never link to the old Bolt deployment, and add a form only when it stores and delivers submissions.
+- Knowledge Centre articles live in src/lib/insights.ts and render at /insights/$slug; unknown slugs return not-found.
+- Stage overlays for the delivery story live in src/components/spatial/stage-overlays.tsx; derived terrain products (contours, profiles, D8 flow) live in src/lib/spatial-sample.ts with tests.
 - Keep colors in semantic OKLCH tokens in src/styles.css and use responsive navigation before labels can wrap.
 - Interactive homepage explorers live in home-interactive.tsx to keep the page composition separate from selection state.
 - Map LiDAR labels using the dataset's documented taxonomy in src/lib/lidar-classes.ts, not generic LAS numbers, because project-specific classes differ.

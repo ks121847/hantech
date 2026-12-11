@@ -167,12 +167,7 @@ export function Home() {
                 tag: "Global collaboration",
               },
             ].map((x) => (
-              <a
-                key={x.slug}
-                href={`https://hantech-geospatial-w-zm50.bolt.host/insights/${x.slug}`}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <Link key={x.slug} to="/insights/$slug" params={{ slug: x.slug }}>
                 <img width="1000" height="800" loading="lazy" src={x.img} alt="" />
                 <span>{x.tag}</span>
                 <h3>{x.title}</h3>
@@ -180,7 +175,7 @@ export function Home() {
                   Read Insight
                   <ArrowUpRight size={16} />
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

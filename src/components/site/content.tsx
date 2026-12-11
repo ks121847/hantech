@@ -6,6 +6,7 @@ import { DeliveryProcess, TechnicalShowcase } from "./home";
 import { LidarDemo } from "../spatial/lidar-demo";
 import { MapComparison } from "../spatial/spatial-viewer";
 import { IndustryTechnical } from "../spatial/industry-technical";
+import { EnquiryChannels } from "./legal";
 import {
   GisExplodedMap,
   LidarInfographic,
@@ -422,43 +423,10 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
               with perspective.
             </h2>
             <p>
-              For a detailed project enquiry, use Hantech’s existing enquiry page. You can also
-              contact the team directly by email or phone.
+              Email your brief or call the team directly. Use the checklist on this page to share the
+              details that help us respond precisely.
             </p>
-            <a
-              className="button"
-              href="https://hantech-geospatial-w-zm50.bolt.host/request-quote"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open Hantech’s Enquiry Form
-              <ArrowUpRight size={18} />
-            </a>
-            <p className="small-note">Opens the existing Hantech website in a new tab.</p>
-            <div className="contact-details">
-              <a href="mailto:info@hantech.in">
-                <Mail size={21} />
-                <span>
-                  <small>Email</small>info@hantech.in
-                </span>
-                <ArrowUpRight size={18} />
-              </a>
-              <a href="tel:+91931505151">
-                <Phone size={21} />
-                <span>
-                  <small>Phone</small>+91 93115 05151
-                </span>
-                <ArrowUpRight size={18} />
-              </a>
-              <div>
-                <MapPin size={21} />
-                <span>
-                  <small>Visit us</small>RZ-F-173/3, Sadh Nagar, Palam Colony,
-                  <br />
-                  New Delhi – 110045, India
-                </span>
-              </div>
-            </div>
+            <EnquiryChannels quote={quote} />
           </div>
           <aside className="contact-aside">
             <span className="eyebrow">A useful starting point</span>
@@ -517,20 +485,13 @@ export function InsightsPage() {
                   title: "Understanding Point Cloud Classification",
                 },
               ].map((x) => (
-                <a
-                  className="directory-link"
-                  key={x.slug}
-                  href={`https://hantech-geospatial-w-zm50.bolt.host/insights/${x.slug}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <Link className="directory-link" key={x.slug} to="/insights/$slug" params={{ slug: x.slug }}>
                   <h3>{x.title}</h3>
                   <ArrowUpRight />
-                </a>
+                </Link>
               ))}
             </div>
           </div>
-          <p className="small-note">Articles open on the existing Hantech website.</p>
         </div>
       </section>
       <Consultation />
@@ -593,16 +554,11 @@ export function CareersPage() {
               engineering team.
             </p>
             <p>
-              For current vacancies and application information, visit Hantech’s existing careers
-              page.
+              To ask about current opportunities, email the team with your CV and areas of
+              expertise.
             </p>
-            <a
-              className="button"
-              href="https://hantech-geospatial-w-zm50.bolt.host/careers"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View Current Opportunities
+            <a className="button" href="mailto:info@hantech.in?subject=Career%20enquiry">
+              Email a Career Enquiry
               <ArrowUpRight size={18} />
             </a>
           </div>

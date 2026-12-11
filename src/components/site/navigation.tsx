@@ -50,7 +50,7 @@ export function Header() {
               <Mail size={12} />
               info@hantech.in
             </a>
-            <a href="tel:+91931505151">
+            <a href="tel:+919311505151">
               <Phone size={12} />
               +91 93115 05151
             </a>
@@ -273,7 +273,7 @@ export function Footer() {
             info@hantech.in
             <ArrowUpRight size={15} />
           </a>
-          <a href="tel:+91931505151">+91 93115 05151</a>
+          <a href="tel:+919311505151">+91 93115 05151</a>
           <p>New Delhi, India</p>
           <Link to="/contact">
             Contact us
@@ -283,14 +283,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Hantech Engineering and Technology Pvt. Ltd.</span>
-        <a
-          href="https://hantech-geospatial-w-zm50.bolt.host/privacy-policy"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Privacy Policy
-          <ArrowUpRight size={12} />
-        </a>
+        <Link to="/privacy-policy">Privacy Policy</Link>
         <span>Built on expertise. Driven by precision.</span>
       </div>
     </footer>

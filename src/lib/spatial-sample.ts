@@ -129,6 +129,6 @@ export function flowAccumulation(data: SpatialSample) {
     (a, b) => (data.heights[b] ?? 0) - (data.heights[a] ?? 0),
   );
   const acc = new Float64Array(n * n).fill(1);
-  for (const i of order) if (down[i]! >= 0) acc[down[i]!] += acc[i]!;
+  for (const i of order) if (down[i]! >= 0) acc[down[i]!] = (acc[down[i]!] ?? 0) + (acc[i] ?? 0);
   return { down, acc };
 }

@@ -3197,3 +3197,12 @@ p {
 .ws-panel p { font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
 .industry-loading { min-height: 300px; position: relative; }
 @media (max-width: 900px) { .corridor-grid { grid-template-columns: 1fr; } }
+
+/* V2 — articles & legal */
+.article-body { max-width: 760px; }
+.article-body section + section { margin-top: 40px; }
+.article-body h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 14px; }
+.article-body p { font-size: 16px; line-height: 1.75; color: var(--muted-foreground); margin-top: 12px; }
+.article-related { margin-top: 48px; padding: 22px; border: 1px solid var(--border); border-radius: 6px; background: var(--secondary); display: flex; flex-direction: column; gap: 8px; }
+.article-more { margin-top: 48px; }
+.article-more h2 { margin-bottom: 8px; }
