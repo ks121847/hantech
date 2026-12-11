@@ -41,3 +41,14 @@ All app photography is hosted through Lovable Assets. The technical showcase dis
 - Active LiDAR source: DALES 2, Bendjilali et al. (CVPR Workshops 2026), https://huggingface.co/datasets/mbendjilali/DALES-2, MIT dataset license as stated in the repository README. Download: test/5080_54470.laz. Retains source labels: 3 powerline conductors, 9 utility poles, 0 ground, 1/5 vegetation, 12/13/14 buildings; other labels remain contextual. These are DALES labels, **not ASPRS class numbers**.
 - The web sample is a 220×220 m crop, class-stratified to preserve sparse wires, 62,014 points including 8,350 class-3 conductor observations and 113 class-9 utility pole observations. Coordinates translated, uniformly scaled 0.9 and axes reoriented for display; class identifiers unchanged. Height above ground is an estimate from nearest sampled ground returns, not an engineering clearance measurement. Wires were visually inspected in plan and elevation before use.
 - Rejected USGS Mecklenburg and Colorado trial samples: their apparent class-14 groups formed broad overlap strips rather than wire geometry. They are not used in the app; their numeric codes were insufficient to establish conductor semantics. The earlier Autzen assets remain available but are no longer the active classification demo.
+
+## V2 — Cinematic Geospatial Edition additions
+| Pointer | Source | Licence / status |
+|---|---|---|
+| src/assets/innsbruck-map-hd.asset.json | 16 OpenStreetMap z16 tiles (x 34840–34843, y 22976–22979) stitched to 1024 px, same area as the earlier z14 tile | © OpenStreetMap contributors, ODbL |
+| src/assets/terrain-poster.asset.json | Render of the project's own 3D Innsbruck scene (Mapzen terrain + OSM texture + OSM buildings) | Derivative of ODbL / Mapzen terrain sources |
+| src/assets/dales-render.asset.json | Render of the DALES 2 test tile 5080_54470 subsample in the LiDAR viewer, source class colours | DALES 2, MIT licence; labels from the dataset |
+| src/assets/s2-true.asset.json | EOX Sentinel-2 cloudless 2016 (s2cloudless_3857), 3×3 z14 tiles around Innsbruck | CC BY 4.0, “Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)” |
+| src/assets/s2-vari.asset.json | VARI (G−R)/(G+R−B) computed from the s2-true image; visible-band index, not NDVI | Derivative, CC BY 4.0 |
+Derived at runtime (not stored): contours (marching squares), elevation profiles, D8 drainage, GIS layer images drawn from the OSM features in innsbruck-data.
+Not sourced (gaps): licensed survey-drone GLB, rail cutaway model, open-pit mine model, pipeline corridor data, heritage photogrammetry model, matched building point cloud + BIM pair.
