@@ -12,6 +12,7 @@ import {
 import { ArrowUpRight, Layers3, Minus, Plus, RotateCcw, RotateCw, Move, Box, Maximize } from "lucide-react";
 import map from "../../assets/innsbruck-map.asset.json";
 import contours from "../../assets/innsbruck-contours.asset.json";
+import poster from "../../assets/terrain-poster.asset.json";
 import {
   sceneModes,
   type SceneLayers,
@@ -116,10 +117,10 @@ export function SpatialViewer({
   const fallback = (
     <div className="scene-poster">
       <img
-        src={map.url}
-        width="256"
-        height="256"
-        alt="Public OpenStreetMap sample of Innsbruck, Austria"
+        src={poster.url}
+        width="1541"
+        height="960"
+        alt="Render of the 3D Innsbruck terrain with mapped buildings, roads and the river Inn"
       />
       <div>
         <Box size={23} />

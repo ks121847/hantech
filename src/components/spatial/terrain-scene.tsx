@@ -24,7 +24,7 @@ import {
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import dataAsset from "../../assets/innsbruck-data.asset.json";
-import mapAsset from "../../assets/innsbruck-map.asset.json";
+import mapAsset from "../../assets/innsbruck-map-hd.asset.json";
 import {
   heightAt,
   toScene,
@@ -74,6 +74,7 @@ function World({
   const texture = useMemo(() => {
     const t = new TextureLoader().load(mapAsset.url, () => invalidate());
     t.colorSpace = SRGBColorSpace;
+    t.anisotropy = 8;
     return t;
   }, [invalidate]);
   const terrain = useMemo(() => {

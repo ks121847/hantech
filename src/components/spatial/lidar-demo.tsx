@@ -1,10 +1,21 @@
 import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Eye, EyeOff, Minus, Plus, RotateCcw, Pause, Play, ScanLine, Square } from "lucide-react";
+import { Eye, EyeOff, Minus, Plus, RotateCcw, Pause, Play, ScanLine, Square, Maximize, Box, ChevronLeft, ChevronRight } from "lucide-react";
 import { SceneBoundary } from "./spatial-viewer";
 import { lidarClasses, type LidarGroup } from "../../lib/lidar-classes";
 import type { LidarCamera } from "./lidar-scene";
 const Scene = lazy(() => import("./lidar-scene"));
+const all: LidarGroup[] = ["ground", "vegetation", "building", "wire", "pole", "other"];
+const except = (...keep: LidarGroup[]) => all.filter((g) => !keep.includes(g));
+/** Guided tour through the source labels of the public DALES 2 sample. */
+export const tour: { title: string; text: string; colourBy: "height" | "class"; hidden: LidarGroup[] }[] = [
+  { title: "Raw spatial observations", text: "Every point is one laser return with a 3D position. Coloured by height, the corridor shape appears before any class is shown.", colourBy: "height", hidden: [] },
+  { title: "Ground classification", text: "Ground returns describe the bare earth. They are the basis for terrain models and for measuring height above ground.", colourBy: "class", hidden: except("ground") },
+  { title: "Vegetation classification", text: "Vegetation returns sit above the ground surface. Separating them supports canopy and clearance studies.", colourBy: "class", hidden: except("ground", "vegetation") },
+  { title: "Building identification", text: "Roof and wall returns form building shapes that can be extracted as footprints or simple 3D blocks.", colourBy: "class", hidden: except("ground", "building") },
+  { title: "Powerline isolation", text: "Conductor and pole labels isolate the transmission network from everything else in the scene.", colourBy: "class", hidden: except("wire", "pole") },
+  { title: "Engineering applications", text: "Together, these classes support corridor mapping, vegetation management and asset inventories. Labels here come from the public dataset, not Hantech processing.", colourBy: "class", hidden: [] },
+];
 export function LidarDemo() {
   const [colourBy, setColourBy] = useState<"height" | "class">("class");
   const [hidden, setHidden] = useState<LidarGroup[]>([]);
@@ -12,6 +23,15 @@ export function LidarDemo() {
   const [spin, setSpin] = useState(false);
   const [camera, setCamera] = useState<LidarCamera>({ id: 0, action: "reset" });
   const [ready, setReady] = useState(false);
+  const [size, setSize] = useState(0.9);
+  const [step, setStep] = useState(-1);
+  const go = (i: number) => {
+    const t = tour[i];
+    if (!t) return;
+    setStep(i);
+    setColourBy(t.colourBy);
+    setHidden(t.hidden);
+  };
   const host = useRef<HTMLDivElement>(null);
   const markReady = useCallback(() => setReady(true), []);
   useEffect(() => {
@@ -67,6 +87,7 @@ export function LidarDemo() {
                         hidden={hidden}
                         camera={camera}
                         spin={spin}
+                        size={size}
                         onReady={markReady}
                       />
                     </SceneBoundary>
@@ -82,6 +103,12 @@ export function LidarDemo() {
                 <button aria-label="Zoom out of point cloud" onClick={() => cam("out")}>
                   <Minus size={16} />
                 </button>
+                <button aria-label="Fullscreen point cloud" onClick={() => host.current?.requestFullscreen()}>
+                  <Maximize size={15} />
+                </button>
+                <button aria-label="Perspective view" onClick={() => cam("reset")}>
+                  <Box size={15} />
+                </button>
                 <button aria-label="Top view" onClick={() => cam("top")}>
                   <Square size={15} />
                 </button>
@@ -95,9 +122,33 @@ export function LidarDemo() {
                   {spin ? <Pause size={15} /> : <Play size={15} />}
                 </button>
               </div>
+              {step >= 0 && (
+                <div className="lidar-tour" aria-live="polite">
+                  <span>
+                    Guided demo · {step + 1} / {tour.length}
+                  </span>
+                  <strong>{tour[step]?.title}</strong>
+                  <p>{tour[step]?.text}</p>
+                  <div>
+                    <button aria-label="Previous step" disabled={step === 0} onClick={() => go(step - 1)}>
+                      <ChevronLeft size={15} />
+                    </button>
+                    {step < tour.length - 1 ? (
+                      <button aria-label="Next step" onClick={() => go(step + 1)}>
+                        Next <ChevronRight size={15} />
+                      </button>
+                    ) : (
+                      <button onClick={() => { setStep(-1); setHidden([]); }}>End demo</button>
+                    )}
+                  </div>
+                </div>
+              )}
               <span className="scene-instruction">Drag to orbit · buttons to zoom · page scroll stays free</span>
             </div>
             <aside className="lidar-panel">
+              <button className="button lidar-tour-start" onClick={() => go(0)}>
+                Start guided demo
+              </button>
               <span className="eyebrow">Colour points by</span>
               <div className="lidar-segment">
                 <button onClick={() => setColourBy("class")} aria-pressed={colourBy === "class"}>
@@ -107,6 +158,18 @@ export function LidarDemo() {
                   Height above ground
                 </button>
               </div>
+              <label className="lidar-size">
+                <span className="eyebrow">Point size</span>
+                <input
+                  type="range"
+                  min="0.3"
+                  max="2"
+                  step="0.1"
+                  value={size}
+                  onChange={(e) => setSize(Number(e.target.value))}
+                  aria-label="Point size"
+                />
+              </label>
               <span className="eyebrow">Classes</span>
               <div className="lidar-class-list">
                 {lidarClasses.map((c) => {

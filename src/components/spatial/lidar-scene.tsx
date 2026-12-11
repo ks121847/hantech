@@ -13,7 +13,9 @@ function Points({
   colourBy,
   hidden,
   onReady,
+  size,
 }: {
+  size: number;
   data: Cloud;
   colourBy: "height" | "class";
   hidden: LidarGroup[];
@@ -50,6 +52,7 @@ function Points({
     invalidate();
     return () => geometry.dispose();
   }, [geometry, invalidate]);
+  useEffect(() => invalidate(), [size, invalidate]);
   useFrame(() => {
     if (!ready.current) {
       ready.current = true;
@@ -58,7 +61,7 @@ function Points({
   });
   return (
     <points geometry={geometry}>
-      <pointsMaterial size={0.55} vertexColors sizeAttenuation />
+      <pointsMaterial size={size} vertexColors sizeAttenuation />
     </points>
   );
 }
@@ -68,7 +71,7 @@ function Camera({ action, spin }: { action: LidarCamera; spin: boolean }) {
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
-    if (action.action === "reset") camera.position.set(150, 110, 150);
+    if (action.action === "reset") camera.position.set(120, 70, 135);
     if (action.action === "top") camera.position.set(0, 260, 1);
     if (action.action === "in" || action.action === "out") {
       const f = action.action === "in" ? 0.78 : 1.28;
@@ -101,7 +104,9 @@ export default function LidarScene({
   camera,
   spin,
   onReady,
+  size = 0.9,
 }: {
+  size?: number;
   colourBy: "height" | "class";
   hidden: LidarGroup[];
   camera: LidarCamera;
@@ -119,9 +124,9 @@ export default function LidarScene({
   }, []);
   if (!data) return <div className="scene-loading">Loading genuine LiDAR observations…</div>;
   return (
-    <Canvas frameloop="demand" dpr={[1, 1.25]} camera={{ position: [150, 110, 150], fov: 40, far: 2000 }}>
-      <color attach="background" args={[sceneColor("--scene-background")]} />
-      <Points data={data} colourBy={colourBy} hidden={hidden} onReady={onReady} />
+    <Canvas frameloop="demand" dpr={[1, 1.25]} camera={{ position: [120, 70, 135], fov: 40, far: 2000 }}>
+      <color attach="background" args={[sceneColor("--scene-lidar-background")]} />
+      <Points data={data} colourBy={colourBy} hidden={hidden} onReady={onReady} size={size} />
       <Camera action={camera} spin={spin} />
     </Canvas>
   );
