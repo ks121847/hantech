@@ -19,6 +19,35 @@ import {
   clampComparison,
 } from "../../lib/spatial-sample";
 import type { CameraAction } from "./terrain-scene";
+import { elevationProfile, type SpatialSample } from "../../lib/spatial-sample";
+import { profileLine } from "./profile-line";
+const stageLegends = [
+  ["Illustrative project boundary", "Proposed control (illustrative)", "Mapped corridors"],
+  ["Illustrative flight lines", "Image footprints overlap", "Simplified drone diagram"],
+  ["DEM grid samples", "Coverage tiles", "Inspection locations (illustrative)"],
+  ["Bare-earth elevation", "10 m contours from DEM", "Mapped buildings & corridors"],
+  ["Elevation profile from DEM", "Same area, same source"],
+  ["Terrain + contours", "GIS layers", "Built environment"],
+];
+function ProfileChart({ data }: { data: SpatialSample }) {
+  const p = elevationProfile(data, ...profileLine, 60);
+  const lo = Math.min(...p.map((x) => x.height)),
+    hi = Math.max(...p.map((x) => x.height));
+  const y = (h: number) => 66 - ((h - lo) / (hi - lo || 1)) * 60;
+  const d = p.map((s, i) => `${i ? "L" : "M"}${(s.f * 300).toFixed(1)},${y(s.height).toFixed(1)}`).join("");
+  return (
+    <div className="scene-profile" aria-label="Elevation profile along the highlighted line">
+      <svg viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label={`Terrain profile from ${Math.round(lo)} m to ${Math.round(hi)} m`}>
+        <path className="fill" d={`${d}L300,70L0,70Z`} />
+        <path className="line" d={d} />
+      </svg>
+      <div>
+        <span>Profile from public DEM · {Math.round(lo)}–{Math.round(hi)} m</span>
+        <span>No accuracy figures implied</span>
+      </div>
+    </div>
+  );
+}
 const TerrainScene = lazy(() => import("./terrain-scene"));
 export class SceneBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -52,6 +81,9 @@ export function SpatialViewer({
   });
   const [cameraAction, setCameraAction] = useState<CameraAction>({ id: 0, action: "reset" });
   const [compare, setCompare] = useState(false);
+  const [data, setData] = useState<SpatialSample | null>(null);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   const host = useRef<HTMLDivElement>(null);
   const fail = useCallback(() => setUnavailable(true), []);
   const markReady = useCallback(() => setReady(true), []);
@@ -60,7 +92,7 @@ export function SpatialViewer({
       setMode(
         stage === 2 ? "samples" : stage === 3 ? "elevation" : stage >= 4 ? "engineering" : "map",
       );
-      setCompare(stage === 4);
+      setCompare(false);
     }
   }, [stage]);
   useEffect(() => {
@@ -135,6 +167,8 @@ export function SpatialViewer({
                     cameraAction={cameraAction}
                     onReady={markReady}
                     onUnavailable={fail}
+                    reduced={reduced}
+                    onData={setData}
                   />
                 </Suspense>
               </SceneBoundary>
@@ -165,21 +199,12 @@ export function SpatialViewer({
             <Move size={13} />
             Drag to orbit · use + / − to zoom · page scroll stays free
           </span>
-          {stage === 0 && (
-            <span className="scene-annotation">
-              Illustrative project boundary over real terrain
-            </span>
+          {stage >= 0 && ready && (
+            <div className="scene-stage-legend" aria-live="polite">
+              {stageLegends[stage]?.map((l) => <span key={l}>{l}</span>)}
+            </div>
           )}
-          {stage === 1 && (
-            <span className="scene-annotation">
-              Illustrative flight plan · not a recorded survey
-            </span>
-          )}
-          {stage === 2 && (
-            <span className="scene-annotation">
-              DEM grid samples · illustrative check locations
-            </span>
-          )}
+          {stage === 4 && data && <ProfileChart data={data} />}
         </div>
       )}
       {!compact && (

@@ -65,3 +65,43 @@ export function toScene(data: SpatialSample, [u, v]: SamplePoint): [number, numb
 export function clampComparison(value: number) {
   return Math.max(0, Math.min(100, value));
 }
+/** Marching-squares contour segments in UV space for one elevation level. */
+export function contourSegments(data: SpatialSample, level: number): [SamplePoint, SamplePoint][] {
+  const n = data.grid;
+  const h = (x: number, y: number) => data.heights[y * n + x] ?? data.minimum;
+  const out: [SamplePoint, SamplePoint][] = [];
+  const lerp = (a: number, b: number) => (a === b ? 0.5 : (level - a) / (b - a));
+  for (let y = 0; y < n - 1; y++)
+    for (let x = 0; x < n - 1; x++) {
+      const c = [h(x, y), h(x + 1, y), h(x + 1, y + 1), h(x, y + 1)];
+      const edges: SamplePoint[] = [];
+      const corners: [number, number][] = [
+        [x, y],
+        [x + 1, y],
+        [x + 1, y + 1],
+        [x, y + 1],
+      ];
+      for (let e = 0; e < 4; e++) {
+        const a = c[e]!,
+          b = c[(e + 1) % 4]!;
+        if (a < level !== b < level) {
+          const t = lerp(a, b);
+          const p = corners[e]!,
+            q = corners[(e + 1) % 4]!;
+          edges.push([(p[0] + (q[0] - p[0]) * t) / (n - 1), (p[1] + (q[1] - p[1]) * t) / (n - 1)]);
+        }
+      }
+      if (edges.length >= 2) out.push([edges[0]!, edges[1]!]);
+      if (edges.length === 4) out.push([edges[2]!, edges[3]!]);
+    }
+  return out;
+}
+/** Real DEM heights sampled at evenly spaced points between two UV positions. */
+export function elevationProfile(data: SpatialSample, a: SamplePoint, b: SamplePoint, steps = 40) {
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const f = i / steps;
+    const u = a[0] + (b[0] - a[0]) * f,
+      v = a[1] + (b[1] - a[1]) * f;
+    return { f, u, v, height: heightAt(data, u, v) };
+  });
+}

@@ -1,6 +1,14 @@
 import { sceneColor } from "./palette";
+import {
+  AcquisitionStage,
+  CameraRig,
+  Contours,
+  DiscoveryStage,
+  ProfileStage,
+  ValidationStage,
+} from "./stage-overlays";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Line } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsType } from "three-stdlib";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -32,6 +40,8 @@ type Props = {
   cameraAction: CameraAction;
   onReady: () => void;
   onUnavailable: () => void;
+  reduced?: boolean;
+  onData?: (d: SpatialSample) => void;
 };
 function World({
   data,
@@ -40,7 +50,8 @@ function World({
   stage,
   cameraAction,
   onReady,
-}: { data: SpatialSample } & Omit<Props, "onUnavailable">) {
+  reduced = false,
+}: { data: SpatialSample } & Omit<Props, "onUnavailable" | "onData">) {
   const controls = useRef<OrbitControlsType>(null);
   const { invalidate, camera } = useThree();
   const ready = useRef(false);
@@ -55,6 +66,8 @@ function World({
       rail: sceneColor("--scene-rail"),
       boundary: sceneColor("--scene-boundary"),
       background: sceneColor("--scene-background"),
+      wire: sceneColor("--scene-wire"),
+      navy: sceneColor("--scene-drone"),
     }),
     [],
   );
@@ -165,33 +178,6 @@ function World({
       onReady();
     }
   });
-  const boundary = useMemo(
-    () =>
-      [
-        [0.13, 0.15],
-        [0.85, 0.15],
-        [0.85, 0.84],
-        [0.13, 0.84],
-        [0.13, 0.15],
-      ].map((p) => {
-        const [x, y, z] = toScene(data, [p[0] ?? 0, p[1] ?? 0]);
-        return new Vector3(x, y + 0.8, z);
-      }),
-    [data],
-  );
-  const routes = useMemo(
-    () =>
-      [0.24, 0.39, 0.54, 0.69, 0.79]
-        .flatMap((v, i) => [
-          [i % 2 ? 0.8 : 0.2, v],
-          [i % 2 ? 0.2 : 0.8, v],
-        ])
-        .map((p) => {
-          const [x, y, z] = toScene(data, [p[0] ?? 0, p[1] ?? 0]);
-          return new Vector3(x, y + 7, z);
-        }),
-    [data],
-  );
   return (
     <>
       <color attach="background" args={[palette.background]} />
@@ -228,32 +214,19 @@ function World({
               </lineSegments>
             ),
         )}
-        {stage === 0 && <Line points={boundary} color={palette.boundary} lineWidth={2} />}
+        {stage === 0 && <DiscoveryStage data={data} color={palette.boundary} />}
         {stage === 1 && (
-          <Line
-            points={routes}
-            color={palette.boundary}
-            lineWidth={2}
-            dashed
-            dashSize={1.5}
-            gapSize={1}
+          <AcquisitionStage
+            data={data}
+            animate={!reduced}
+            colors={{ line: palette.boundary, drone: palette.navy, accent: palette.boundary, footprint: palette.water }}
           />
         )}
-        {stage === 2 &&
-          [
-            [0.2, 0.3],
-            [0.72, 0.6],
-            [0.48, 0.82],
-          ].map((p, i) => {
-            const [x, y, z] = toScene(data, [p[0] ?? 0, p[1] ?? 0]);
-            return (
-              <mesh key={i} position={[x, y + 1, z]} rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[0.8, 1.1, 24]} />
-                <meshBasicMaterial color={palette.boundary} />
-              </mesh>
-            );
-          })}
+        {stage === 2 && <ValidationStage data={data} colors={{ ok: palette.water, check: palette.boundary }} />}
+        {(stage === 3 || stage === 5) && <Contours data={data} color={palette.navy} />}
+        {stage === 4 && <ProfileStage data={data} color={palette.boundary} />}
       </group>
+      {stage >= 0 && <CameraRig stage={stage} reduced={reduced} />}
       <OrbitControls
         ref={controls}
         makeDefault
@@ -278,7 +251,10 @@ export default function TerrainScene(props: Props) {
         if (!r.ok) throw Error("Sample unavailable");
         return r.json();
       })
-      .then((d) => setData(d as SpatialSample))
+      .then((d) => {
+        setData(d as SpatialSample);
+        props.onData?.(d as SpatialSample);
+      })
       .catch((e) => {
         if (e.name !== "AbortError") props.onUnavailable();
       });

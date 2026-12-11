@@ -26,3 +26,20 @@ describe("Public terrain geometry", () => {
     expect(clampComparison(51)).toBe(51);
   });
 });
+import { contourSegments, elevationProfile } from "../lib/spatial-sample";
+describe("Derived terrain products", () => {
+  it("places a contour exactly where the source elevation crosses the level", () => {
+    const segs = contourSegments(sample, 150);
+    expect(segs).toHaveLength(1);
+    const xs = segs[0]!.flat();
+    expect(xs).toContain(0.5); // 150 is halfway between 100 and 200 along the top edge
+  });
+  it("draws no contour outside the measured elevation range", () => {
+    expect(contourSegments(sample, 50)).toHaveLength(0);
+  });
+  it("samples the profile from the real DEM at both ends", () => {
+    const p = elevationProfile(sample, [0, 0], [1, 1], 4);
+    expect(p[0]!.height).toBe(100);
+    expect(p[4]!.height).toBe(400);
+  });
+});
