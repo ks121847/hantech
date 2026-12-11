@@ -5,6 +5,7 @@ import { Consultation } from "./navigation";
 import { DeliveryProcess, TechnicalShowcase } from "./home";
 import { LidarDemo } from "../spatial/lidar-demo";
 import { MapComparison } from "../spatial/spatial-viewer";
+import { IndustryTechnical } from "../spatial/industry-technical";
 import {
   GisExplodedMap,
   LidarInfographic,
@@ -224,6 +225,7 @@ export function IndustryPage({ slug }: { slug: string }) {
     <>
       <PageHeading label="Industry solutions" title={i.name} description={i.description} />
       <IndustryVisual slug={slug} />
+      <IndustryTechnical slug={slug} />
       <section className="section">
         <div className="container intro-grid">
           <div>

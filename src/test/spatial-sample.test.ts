@@ -43,3 +43,12 @@ describe("Derived terrain products", () => {
     expect(p[4]!.height).toBe(400);
   });
 });
+import { flowAccumulation } from "../lib/spatial-sample";
+describe("Watershed flow routing", () => {
+  it("drains every cell of a tilted surface to the lowest corner", () => {
+    const tilt: SpatialSample = { ...sample, grid: 3, heights: [9, 8, 7, 6, 5, 4, 3, 2, 1] };
+    const { acc, down } = flowAccumulation(tilt);
+    expect(down[8]).toBe(-1); // lowest cell has nowhere to drain
+    expect(acc[8]).toBe(9); // all nine cells reach it
+  });
+});

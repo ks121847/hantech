@@ -105,3 +105,30 @@ export function elevationProfile(data: SpatialSample, a: SamplePoint, b: SampleP
     return { f, u, v, height: heightAt(data, u, v) };
   });
 }
+/** D8 flow routing on the DEM grid: each cell drains to its steepest lower neighbour. */
+export function flowAccumulation(data: SpatialSample) {
+  const n = data.grid;
+  const h = (x: number, y: number) => data.heights[y * n + x] ?? data.minimum;
+  const down = new Int32Array(n * n).fill(-1);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      let best = 0;
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const X = x + dx,
+            Y = y + dy;
+          if ((!dx && !dy) || X < 0 || Y < 0 || X >= n || Y >= n) continue;
+          const drop = (h(x, y) - h(X, Y)) / Math.hypot(dx, dy);
+          if (drop > best) {
+            best = drop;
+            down[y * n + x] = Y * n + X;
+          }
+        }
+    }
+  const order = Array.from({ length: n * n }, (_, i) => i).sort(
+    (a, b) => (data.heights[b] ?? 0) - (data.heights[a] ?? 0),
+  );
+  const acc = new Float64Array(n * n).fill(1);
+  for (const i of order) if (down[i]! >= 0) acc[down[i]!] += acc[i]!;
+  return { down, acc };
+}
