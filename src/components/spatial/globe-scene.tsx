@@ -30,8 +30,8 @@ function Earth({
 }) {
   const ready = useRef(false);
   const group = useRef<Group>(null);
-  const target = useRef<number | null>(null);
-  const { invalidate } = useThree();
+  const target = useRef<Vector3 | null>(null);
+  const { invalidate, camera, controls } = useThree() as any;
   const t = useTexture(earth.url);
   useEffect(() => {
     t.colorSpace = SRGBColorSpace;
@@ -40,8 +40,9 @@ function Earth({
   useEffect(() => {
     const m = markets.find((x) => x.name === market);
     if (m) {
+      const g = group.current;
       const p = latLon(m.lat, m.lon);
-      target.current = -Math.atan2(p.x, p.z);
+      target.current = (g ? g.localToWorld(p) : p).normalize();
     }
     invalidate();
   }, [market, invalidate]);
@@ -69,10 +70,14 @@ function Earth({
     const g = group.current;
     if (!g) return;
     if (target.current !== null) {
-      let d = target.current - g.rotation.y;
-      d = Math.atan2(Math.sin(d), Math.cos(d));
-      g.rotation.y += d * Math.min(1, dt * 3);
-      if (Math.abs(d) < 0.002) target.current = null;
+      const cur = camera.position as Vector3;
+      const dist = cur.length();
+      const k = Math.min(1, dt * 2.4);
+      const dir = cur.clone().normalize().lerp(target.current, k).normalize();
+      cur.copy(dir.clone().multiplyScalar(dist + (5.4 - dist) * k));
+      camera.lookAt(0, 0, 0);
+      controls?.update?.();
+      if (dir.angleTo(target.current) < 0.003) target.current = null;
       invalidate();
     } else if (spin) {
       g.rotation.y += dt * 0.12;
@@ -143,7 +148,7 @@ export default function GlobeScene({
       <Suspense fallback={null}>
         <Earth onReady={onReady} market={market} spin={spin} onPick={onPick} />
       </Suspense>
-      <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.6} />
+      <OrbitControls makeDefault enableZoom={false} enablePan={false} rotateSpeed={0.6} />
     </Canvas>
   );
 }
