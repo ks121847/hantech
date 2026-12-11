@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Hantech architecture
+- Keep shared opaque navigation and footer in the root layout so all pages have identical navigation behavior.
+- Keep site presentation in src/components/site and verified service/industry metadata in src/lib/hantech.ts to share content across navigation and detail pages.
+- Service and industry detail routes validate slugs against the published catalogue and return not-found for unknown values, preventing fabricated pages.
+- The technical showcase displays original static technical media, never procedurally fabricated datasets; media provenance belongs in MEDIA_REGISTER.md.
+- Until original enquiry source is supplied, link to the existing enquiry page explicitly rather than presenting a non-delivering local form.
+- Keep colors in semantic OKLCH tokens in src/styles.css and use responsive navigation before labels can wrap.
