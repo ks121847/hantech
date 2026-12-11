@@ -206,7 +206,8 @@ function World({
         ) : (
           <mesh geometry={terrain} receiveShadow>
             <meshStandardMaterial
-              {...(mode === "elevation" ? {} : { color: palette.ground })}
+              key={mode}
+              color={mode === "elevation" ? new Color(1, 1, 1) : palette.ground}
               map={mode === "map" ? texture : null}
               vertexColors={mode === "elevation"}
               roughness={0.95}

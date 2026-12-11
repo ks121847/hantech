@@ -18,6 +18,13 @@ import {
 } from "lucide-react";
 import { categories, industries, media, services, stages } from "../../lib/hantech";
 import { Consultation } from "./navigation";
+import {
+  IntroExplorer,
+  ServiceShowcase,
+  CapabilityExplorer,
+  IndustryExplorer,
+} from "./home-interactive";
+export { ServiceShowcase };
 
 export function Home() {
   return (
@@ -93,134 +100,12 @@ export function Home() {
           </div>
         </div>
       </section>
-      <section className="section intro">
-        <div className="container intro-grid">
-          <div>
-            <span className="eyebrow">The Hantech perspective</span>
-            <h2>
-              Complex data.
-              <br />
-              Clear possibilities.
-            </h2>
-            <Link to="/about" className="text-link">
-              Discover Our Story
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <div>
-            <p className="lead">
-              We bridge the gap between spatial information and real-world engineering decisions.
-            </p>
-            <p>
-              Hantech Engineering and Technology Pvt. Ltd. brings surveying, GIS, LiDAR,
-              photogrammetry and engineering together. Since 2019, we have supported infrastructure
-              organisations and geospatial partners in India and internationally.
-            </p>
-            <p>
-              From the first dataset to the final deliverable, we focus on what matters: information
-              your team can confidently put to work.
-            </p>
-          </div>
-        </div>
-      </section>
+      <IntroExplorer />
       <ServiceShowcase />
       <TechnicalShowcase />
       <LidarDemo />
-      <section className="section industry-section">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Industry solutions</span>
-              <h2>
-                Expertise that sees
-                <br />
-                the bigger picture.
-              </h2>
-            </div>
-            <div>
-              <p>
-                Spatial intelligence for the infrastructure, resources and environments that shape
-                our world.
-              </p>
-              <Link to="/industries" className="text-link">
-                Explore All Industries
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-          <div className="industry-layout">
-            <div className="industry-image">
-              <img
-                src={media.hero}
-                alt="Road infrastructure seen from above"
-                width="1920"
-                height="1278"
-                loading="lazy"
-              />
-              <div>
-                <span>Infrastructure</span>
-                <h3>
-                  A better foundation
-                  <br />
-                  for every decision.
-                </h3>
-              </div>
-            </div>
-            <div className="industry-links">
-              {industries.slice(0, 7).map((i, n) => (
-                <Link key={i.slug} to="/industries/$slug" params={{ slug: i.slug }}>
-                  <span className="row-number">0{n + 1}</span>
-                  <span>{i.name}</span>
-                  <ArrowUpRight size={20} />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section capabilities">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Why Hantech</span>
-              <h2>
-                Precision in the work.
-                <br />
-                Partnership in the process.
-              </h2>
-            </div>
-            <Link to="/quality-data-security" className="text-link">
-              Our Quality Approach
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <div className="capability-grid">
-            {[
-              {
-                icon: Layers3,
-                title: "Connected capabilities",
-                text: "Surveying, geospatial processing and engineering specialists working across the complete data lifecycle.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Quality by design",
-                text: "Agreed specifications, structured checks and deliverable validation at every stage.",
-              },
-              {
-                icon: Globe2,
-                title: "A collaborative partner",
-                text: "Defined milestones, transparent communication and technical resources aligned with your project.",
-              },
-            ].map((x) => (
-              <div key={x.title}>
-                <x.icon size={28} />
-                <h3>{x.title}</h3>
-                <p>{x.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IndustryExplorer />
+      <CapabilityExplorer />
       <DeliveryProcess />
       <section className="section global-section">
         <div className="container global-grid">
@@ -305,91 +190,6 @@ export function Home() {
   );
 }
 
-export function ServiceShowcase() {
-  const [active, setActive] = useState(0);
-  const featured = services.find((s) => s.category === active);
-  if (!featured) return null;
-  return (
-    <section className="section service-section" id="capabilities">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">Our capabilities</span>
-            <h2>
-              From capture.
-              <br />
-              To clarity.
-            </h2>
-          </div>
-          <div>
-            <p>One connected partner for the complete spatial data lifecycle.</p>
-            <Link to="/services" className="text-link">
-              View All Services
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-        <div className="service-layout">
-          <div className="category-list" aria-label="Service categories">
-            {categories.map((c, i) => (
-              <button
-                key={c}
-                aria-pressed={active === i}
-                onClick={() => setActive(i)}
-                className={active === i ? "selected" : ""}
-              >
-                <span>0{i + 1}</span>
-                <strong>{c}</strong>
-                <ArrowUpRight size={18} />
-              </button>
-            ))}
-          </div>
-          <div className="service-feature">
-            {featured.image ? (
-              <img
-                src={featured.image}
-                width="1000"
-                height="800"
-                loading="lazy"
-                alt={featured.name + " technical visual from Hantech’s official website"}
-              />
-            ) : (
-              <div className="technical-text-panel">
-                <Layers3 size={52} />
-                <h3>{categories[active]}</h3>
-                <p>
-                  Structured spatial information.
-                  <br />
-                  Clear engineering communication.
-                </p>
-              </div>
-            )}
-            <div className="service-feature-copy">
-              <span className="eyebrow">Capability area 0{active + 1}</span>
-              <h3>{featured.name}</h3>
-              <p>{featured.description}</p>
-              <div className="service-mini-links">
-                {services
-                  .filter((s) => s.category === active)
-                  .slice(1, 4)
-                  .map((s) => (
-                    <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }}>
-                      <Check size={14} />
-                      {s.name}
-                    </Link>
-                  ))}
-              </div>
-              <Link to="/services/$slug" params={{ slug: featured.slug }} className="text-link">
-                Explore Service
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 const technicalViews = [
   {
     name: "LiDAR Point Cloud",

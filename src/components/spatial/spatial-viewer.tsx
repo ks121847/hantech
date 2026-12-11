@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ArrowUpRight, Layers3, Minus, Plus, RotateCcw, RotateCw, Move, Box } from "lucide-react";
+import { ArrowUpRight, Layers3, Minus, Plus, RotateCcw, RotateCw, Move, Box, Maximize } from "lucide-react";
 import map from "../../assets/innsbruck-map.asset.json";
 import contours from "../../assets/innsbruck-contours.asset.json";
 import {
@@ -70,7 +70,7 @@ export function SpatialViewer({
       (entries) => {
         const inView = entries.some((e) => e.isIntersecting);
         setVisible(inView);
-        if (inView && window.innerWidth >= 768) {
+        if (inView) {
           setEnabled(true);
         }
       },
@@ -144,6 +144,9 @@ export function SpatialViewer({
           </ClientOnly>
           {enabled && !unavailable && (
             <div className="scene-controls" aria-label="3D camera controls">
+              <button aria-label="Expand terrain" onClick={() => host.current?.requestFullscreen()}>
+                <Maximize size={16} />
+              </button>
               <button aria-label="Zoom in" onClick={() => camera("in")}>
                 <Plus size={16} />
               </button>

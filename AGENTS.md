@@ -39,3 +39,6 @@ use the editor.
 - Comparison visuals must use the same source area or point set, with explicit labels; keep interpolation and coordinate transforms in src/lib/spatial-sample.ts and test them.
 - Until original enquiry source is supplied, link to the existing enquiry page explicitly rather than presenting a non-delivering local form.
 - Keep colors in semantic OKLCH tokens in src/styles.css and use responsive navigation before labels can wrap.
+- Interactive homepage explorers live in home-interactive.tsx to keep the page composition separate from selection state.
+- Map LiDAR labels using the dataset's documented taxonomy in src/lib/lidar-classes.ts, not generic LAS numbers, because project-specific classes differ.
+- Autoplay has a visible pause button and starts only after checking reduced-motion preferences; load live spatial experiences when near the viewport to avoid offscreen GPU work.

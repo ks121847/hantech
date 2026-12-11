@@ -7,7 +7,7 @@ import forest from "../../assets/industry-forestry.asset.json";
 import urban from "../../assets/industry-urban.asset.json";
 import oil from "../../assets/industry-oil-gas.asset.json";
 import aec from "../../assets/industry-aec.asset.json";
-const visuals: Record<string, { image: string; label: string; title: string; steps: string[] }> = {
+export const industryVisuals: Record<string, { image: string; label: string; title: string; steps: string[] }> = {
   "roads-and-highways": {
     image: roads.url,
     label: "Corridor intelligence",
@@ -64,7 +64,7 @@ const visuals: Record<string, { image: string; label: string; title: string; ste
   },
 };
 export function IndustryVisual({ slug }: { slug: string }) {
-  const v = visuals[slug];
+  const v = industryVisuals[slug];
   if (!v) return null;
   return (
     <section className="industry-editorial">
