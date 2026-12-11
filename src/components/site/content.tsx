@@ -5,6 +5,14 @@ import { Consultation } from "./navigation";
 import { DeliveryProcess, TechnicalShowcase } from "./home";
 import { LidarDemo } from "../spatial/lidar-demo";
 import { MapComparison } from "../spatial/spatial-viewer";
+import {
+  GisExplodedMap,
+  LidarInfographic,
+  PhotogrammetryInfographic,
+  RemoteSensingInfographic,
+  ScanToBimNotice,
+  SurveyInfographic,
+} from "../spatial/service-infographic";
 import { GlobalPerspective } from "../spatial/global-perspective";
 import { IndustryVisual } from "../spatial/industry-visual";
 export function PageHeading({
@@ -132,21 +140,16 @@ export function ServicePage({ slug }: { slug: string }) {
           )}
         </div>
       </section>
+      {slug === "lidar-data-processing" && <LidarInfographic />}
       {slug === "lidar-data-processing" && <LidarDemo />}
-      {["gis-services", "photogrammetry", "topographical-surveys"].includes(slug) && (
+      {slug === "gis-services" && <GisExplodedMap />}
+      {slug === "photogrammetry" && <PhotogrammetryInfographic />}
+      {slug === "remote-sensing" && <RemoteSensingInfographic />}
+      {["topographical-surveys", "dgps-surveys"].includes(slug) && <SurveyInfographic />}
+      {["scan-to-bim", "bim-scan-to-bim"].includes(slug) && <ScanToBimNotice />}
+      {slug === "cadastral-mapping" && (
         <section className="section service-section">
           <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow">Related spatial layers</span>
-                <h2>One place. More context.</h2>
-              </div>
-              <p>
-                Compare a public base map and contours computed from the same area’s elevation data.
-                This illustrates layered geographic information, not a photogrammetric
-                reconstruction.
-              </p>
-            </div>
             <MapComparison />
             <p className="small-note">
               Public Innsbruck sample · © OpenStreetMap contributors · Mapzen terrain / Austria DGM
