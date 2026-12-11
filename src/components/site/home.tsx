@@ -1,5 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { SpatialViewer } from "../spatial/spatial-viewer";
+import { DeliveryStory } from "../spatial/delivery-story";
+import { LidarDemo } from "../spatial/lidar-demo";
+import { GlobalPerspective } from "../spatial/global-perspective";
+import { HeroPerspective } from "../spatial/hero-perspective";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -54,23 +59,7 @@ export function Home() {
             Clarity from the ground up.
           </div>
         </div>
-        <div className="hero-media">
-          <img
-            src={media.hero}
-            width="1920"
-            height="1278"
-            fetchPriority="high"
-            alt="Aerial perspective of a multilayer highway interchange"
-          />
-          <div className="image-caption">
-            <span>Perspective changes everything.</span>
-            <span>
-              Infrastructure from above
-              <ArrowUpRight size={15} />
-            </span>
-          </div>
-          <span className="photo-credit">Illustrative infrastructure photography · Pexels</span>
-        </div>
+        <HeroPerspective />
       </section>
       <section className="credentials">
         <div className="container credential-grid">
@@ -136,6 +125,7 @@ export function Home() {
       </section>
       <ServiceShowcase />
       <TechnicalShowcase />
+      <LidarDemo />
       <section className="section industry-section">
         <div className="container">
           <div className="section-heading">
@@ -234,14 +224,7 @@ export function Home() {
       <DeliveryProcess />
       <section className="section global-section">
         <div className="container global-grid">
-          <div className="global-mark">
-            <Globe2 strokeWidth={0.8} />
-            <span>
-              New Delhi, India
-              <br />
-              <strong>A connected delivery perspective</strong>
-            </span>
-          </div>
+          <GlobalPerspective />
           <div>
             <span className="eyebrow">International collaboration</span>
             <h2>
@@ -442,14 +425,12 @@ const technicalViews = [
   },
 ];
 export function TechnicalShowcase() {
-  const [active, setActive] = useState(0);
-  const v = technicalViews[active] ?? technicalViews[0]!;
   return (
     <section className="section technical-section">
       <div className="container">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">A closer look</span>
+            <span className="eyebrow">A real place. Multiple perspectives.</span>
             <h2>
               Spatial data.
               <br />
@@ -457,108 +438,15 @@ export function TechnicalShowcase() {
             </h2>
           </div>
           <p>
-            See the detail behind the decisions. A selection of genuine technical visuals from
-            Hantech’s service portfolio.
+            Explore real public terrain, mapped buildings and infrastructure. Orbit the landscape,
+            reveal its layers and inspect the detail behind the decisions.
           </p>
         </div>
-        <div className="technical-viewer">
-          <div className="viewer-top">
-            <span>
-              <ScanLine size={19} />
-              Geospatial deliverables
-            </span>
-            <span>Technical image showcase</span>
-          </div>
-          <div className="viewer-content">
-            <div className="viewer-image">
-              <img
-                src={v.image}
-                width="1000"
-                height="800"
-                loading="lazy"
-                alt={v.name + " — official Hantech service visual"}
-              />
-              <span>{v.deliverable}</span>
-            </div>
-            <div className="viewer-sidebar">
-              <span className="eyebrow">Explore the outputs</span>
-              {technicalViews.map((t, i) => (
-                <button
-                  key={t.name}
-                  aria-pressed={active === i}
-                  onClick={() => setActive(i)}
-                  className={active === i ? "selected" : ""}
-                >
-                  <span>0{i + 1}</span>
-                  {t.name}
-                  <MoveUpRight size={15} />
-                </button>
-              ))}
-              <div className="viewer-description">
-                <h3>{v.name}</h3>
-                <p>{v.description}</p>
-              </div>
-              <Link to="/services" className="text-link">
-                Discover the Capabilities
-                <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          </div>
-          <div className="viewer-bottom">
-            <span>Source: Hantech · {v.source}</span>
-            <span>Static technical media, not an interactive dataset or named client project.</span>
-          </div>
-        </div>
+        <SpatialViewer />
       </div>
     </section>
   );
 }
 export function DeliveryProcess() {
-  const [active, setActive] = useState(0);
-  const s = stages[active] ?? stages[0]!;
-  return (
-    <section className="section process-section">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">Our delivery process</span>
-            <h2>
-              A clear path.
-              <br />
-              At every stage.
-            </h2>
-          </div>
-          <p>
-            Structured, documented and collaborative. From the first conversation to the final
-            handover.
-          </p>
-        </div>
-        <div className="process-steps">
-          {stages.map((s, i) => (
-            <button
-              key={s.name}
-              onClick={() => setActive(i)}
-              aria-pressed={active === i}
-              className={active === i ? "selected" : ""}
-            >
-              <span>0{i + 1}</span>
-              <strong>{s.name}</strong>
-              <Plus size={16} />
-            </button>
-          ))}
-        </div>
-        <div className="process-detail">
-          <span>0{active + 1}</span>
-          <div>
-            <h3>{s.name}</h3>
-            <p>{s.text}</p>
-          </div>
-          <span className="process-label">
-            Built around your specification
-            <ArrowRight size={18} />
-          </span>
-        </div>
-      </div>
-    </section>
-  );
+  return <DeliveryStory />;
 }

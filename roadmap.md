@@ -1,10 +1,10 @@
-# Hantech redesign
+# Hantech visual storytelling upgrade
 
-- [x] Recreate the light-first homepage, opaque navigation and compact menus.
-- [x] Use authentic logo and technical media with a source register.
-- [x] Recreate verified service and industry catalogue pages and explicit existing-site enquiry entry points.
-- [x] Test menus, page navigation, technical showcase and layouts at all seven requested sizes.
-- [x] Capture eight corrected areas, pass routing tests and production build, and record results in REDESIGN_REPORT.md.
-- [ ] Preserve original enquiry integrations, full page/article content and remaining original URLs — waiting for the existing website’s source archive.
-- [ ] Add approved client case studies and credentials — waiting for verified business material.
-- [ ] Confirm technical media rights and preferred contact number before publication — waiting for owner confirmation.
+- [x] Six-stage visual delivery story with manual/scroll selection, desktop sticky visual and lightweight mobile layout.
+- [x] Lazy real public-terrain 3D viewer, layer/camera controls, provenance and static fallbacks.
+- [x] Source public related datasets online: actual LiDAR points, source ground classification and matching-point comparison; related map/contour comparison.
+- [x] Selectable technical hero perspectives, textured globe, service infographics and nine relevant sector photographic experiences.
+- [x] Verify interactions, mobile/reduced-motion/no-WebGL layouts, 33 tests and production build; record results in VISUAL_UPGRADE_REPORT.md.
+- [ ] Matched satellite/orthophoto, measured DSM/DTM, scan/BIM, recorded survey drone footage and authoritative industry models — waiting for suitable verifiable related assets; no stand-ins are published.
+- [ ] Original enquiry integrations and complete source content — waiting for original website source archive.
+- [ ] Approved client material, existing-media rights and preferred contact number — waiting for owner confirmation.

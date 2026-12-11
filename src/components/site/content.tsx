@@ -3,6 +3,10 @@ import { ArrowRight, ArrowUpRight, Mail, Phone, MapPin, Check, Layers3 } from "l
 import { categories, industries, media, services } from "../../lib/hantech";
 import { Consultation } from "./navigation";
 import { DeliveryProcess, TechnicalShowcase } from "./home";
+import { LidarDemo } from "../spatial/lidar-demo";
+import { MapComparison } from "../spatial/spatial-viewer";
+import { GlobalPerspective } from "../spatial/global-perspective";
+import { IndustryVisual } from "../spatial/industry-visual";
 export function PageHeading({
   label,
   title,
@@ -128,6 +132,29 @@ export function ServicePage({ slug }: { slug: string }) {
           )}
         </div>
       </section>
+      {slug === "lidar-data-processing" && <LidarDemo />}
+      {["gis-services", "photogrammetry", "topographical-surveys"].includes(slug) && (
+        <section className="section service-section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">Related spatial layers</span>
+                <h2>One place. More context.</h2>
+              </div>
+              <p>
+                Compare a public base map and contours computed from the same area’s elevation data.
+                This illustrates layered geographic information, not a photogrammetric
+                reconstruction.
+              </p>
+            </div>
+            <MapComparison />
+            <p className="small-note">
+              Public Innsbruck sample · © OpenStreetMap contributors · Mapzen terrain / Austria DGM
+              / Copernicus
+            </p>
+          </div>
+        </section>
+      )}
       <DeliveryProcess />
       <section className="section">
         <div className="container">
@@ -193,6 +220,7 @@ export function IndustryPage({ slug }: { slug: string }) {
   return (
     <>
       <PageHeading label="Industry solutions" title={i.name} description={i.description} />
+      <IndustryVisual slug={slug} />
       <section className="section">
         <div className="container intro-grid">
           <div>
@@ -346,6 +374,23 @@ export function GlobalPage() {
                 <p>{x.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container global-grid">
+          <GlobalPerspective />
+          <div>
+            <span className="eyebrow">A connected perspective</span>
+            <h2>
+              Technical capacity.
+              <br />
+              Without unnecessary distance.
+            </h2>
+            <p>
+              Explore target collaboration markets. New Delhi is the delivery centre shown; no
+              overseas offices are implied.
+            </p>
           </div>
         </div>
       </section>

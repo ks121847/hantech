@@ -33,6 +33,9 @@ use the editor.
 - Keep shared opaque navigation and footer in the root layout so all pages have identical navigation behavior.
 - Keep site presentation in src/components/site and verified service/industry metadata in src/lib/hantech.ts to share content across navigation and detail pages.
 - Service and industry detail routes validate slugs against the published catalogue and return not-found for unknown values, preventing fabricated pages.
-- The technical showcase displays original static technical media, never procedurally fabricated datasets; media provenance belongs in MEDIA_REGISTER.md.
+- Spatial components live in src/components/spatial and load renderer code behind ClientOnly and React.lazy; retain SSR page content and static device fallbacks.
+- Spatial rendering uses verified public elevation, mapped footprints and real LiDAR points; never relabel DEM samples as LiDAR or invent source classifications. Record every dataset and derivative in MEDIA_REGISTER.md.
+- Use demand rendering, capped pixel density and explicit camera buttons; terrain wheel events must not trap page scrolling. Dispose programmatic geometry and textures on unmount.
+- Comparison visuals must use the same source area or point set, with explicit labels; keep interpolation and coordinate transforms in src/lib/spatial-sample.ts and test them.
 - Until original enquiry source is supplied, link to the existing enquiry page explicitly rather than presenting a non-delivering local form.
 - Keep colors in semantic OKLCH tokens in src/styles.css and use responsive navigation before labels can wrap.

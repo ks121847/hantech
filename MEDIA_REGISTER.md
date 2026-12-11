@@ -12,3 +12,26 @@
 | Survey UAV | hantech.in/wp-content/uploads/2024/12/lidra-drone.jpg | Survey services | Existing official Hantech site media; no equipment ownership claim; licensing confirmation required before publication |
 
 All app photography is hosted through Lovable Assets. The technical showcase displays static screenshots from official service pages, not an interactive dataset or a named client project. No AI-generated media is used.
+
+## Public Innsbruck spatial sample
+
+- Bounds: 11.3818359375–11.40380859375 E, 47.2643200803–47.2792290026 N.
+- Bare-earth heights: Mapzen Terrain Tiles, AWS terrarium/14/8710/5744.png; accessed 2026-12-11. https://registry.opendata.aws/terrain-tiles/ and https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich, CC BY 3.0 AT; European terrain produced using Copernicus data and information funded by the European Union. The aggregate tile does not identify the contributor of each pixel.
+- Map image: https://tile.openstreetmap.org/14/8710/5744.png. © OpenStreetMap contributors. Attribution and ODbL: https://www.openstreetmap.org/copyright.
+- Feature geometry: small bounding-box extract from https://api.openstreetmap.org/api/0.6/map. © OpenStreetMap contributors, ODbL. Original public extract retained in /tmp during processing; the CDN sample JSON contains the reduced derived elevation/features database, accessible through the asset URL under the same ODbL terms for OSM feature content.
+- Derived terrain: 65×65 elevation grid with actual sampled public DEM heights, 1.8× vertical exaggeration. Not LiDAR data. 550 mapped building footprints retained for performance; building heights come from mapped tags when present, otherwise illustrative estimates. Road, waterway and rail geometries are mapped features.
+- Contour comparison: same OSM map, with 20 m contours computed from that same DEM. This is a layer comparison—not raw/processed imagery, a cadastral survey, an accuracy claim or a Hantech project.
+- Project boundary, flight-plan lines and review markers are clearly labelled illustrative planning annotations over real terrain. No synthetic drone, fake scan-to-BIM pair or fabricated quality score is used.
+
+## Public LiDAR demonstration
+
+- Source: PDAL test/data/las/autzen_trim.las, https://github.com/PDAL/PDAL/blob/master/test/data/las/autzen_trim.las. Distribution copyright © 2025 Hobu, Inc., BSD licence, https://github.com/PDAL/PDAL/blob/master/LICENSE.txt. The complete distribution licence is preserved as a CDN asset linked beside the viewer.
+- The source contains 110,000 genuine points; the viewer retains every fourth point, 27,500 observations. Original coordinates, RGB values and source class identifiers are preserved in the derived sample; coordinates are translated and uniformly scaled only for rendering.
+- Source classifications: 1 = unclassified, 2 = ground. No vegetation or building classes have been invented. Colour/classification images are rendered from exactly the same points, camera and bounding box.
+- This dataset is separate from the Innsbruck DEM/OSM sample. Neither dataset is represented as Hantech work or processing.
+
+## Additional editorial assets
+
+- Industry photographs reuse the technically relevant source photographs already linked on the existing website, downloaded from Pexels and stored as CDN pointers: roads 8860492; railways 3031102; water 38264962; power 12174436; mining 2892618; forestry 9210282; urban 5940392; oil & gas 4883682; AEC 4170185. Pexels licence applies. Images are explicitly illustrative and not Hantech project references.
+- The official site's 400px sector images were inspected and rejected for this upgrade because several contain questionable surveying imagery or illustrations; they were not added to the app.
+- Earth texture: https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg. NASA Blue Marble imagery, distributed in Three.js examples under its MIT distribution; NASA attribution is shown. No NASA logo or endorsement is implied. NASA media policy: https://www.nasa.gov/nasa-brand-center/images-and-media/.
