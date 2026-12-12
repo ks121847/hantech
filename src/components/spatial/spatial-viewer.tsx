@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ArrowUpRight, Layers3, Minus, Plus, RotateCcw, RotateCw, Move, Box, Maximize } from "lucide-react";
+import { ArrowUpRight, Layers3, Minus, Plus, RotateCcw, RotateCw, Move, Box, Maximize, Map as MapIcon } from "lucide-react";
 import map from "../../assets/innsbruck-map.asset.json";
 import contours from "../../assets/innsbruck-contours.asset.json";
 import poster from "../../assets/terrain-poster.asset.json";
@@ -50,6 +50,7 @@ function ProfileChart({ data }: { data: SpatialSample }) {
   );
 }
 const TerrainScene = lazy(() => import("./terrain-scene"));
+const RealWorldMap = lazy(() => import("./real-world-map"));
 export class SceneBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
   { failed: boolean }
@@ -82,6 +83,7 @@ export function SpatialViewer({
   });
   const [cameraAction, setCameraAction] = useState<CameraAction>({ id: 0, action: "reset" });
   const [compare, setCompare] = useState(false);
+  const [realMap, setRealMap] = useState(false);
   const [data, setData] = useState<SpatialSample | null>(null);
   const [reduced, setReduced] = useState(false);
   useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
@@ -94,6 +96,7 @@ export function SpatialViewer({
         stage === 2 ? "samples" : stage === 3 ? "elevation" : stage >= 4 ? "engineering" : "map",
       );
       setCompare(false);
+      setRealMap(false);
     }
   }, [stage]);
   useEffect(() => {
@@ -153,6 +156,16 @@ export function SpatialViewer({
       </div>
       {compare ? (
         <MapComparison />
+      ) : realMap ? (
+        <div className="spatial-canvas real-map-canvas">
+          <ClientOnly fallback={<div className="scene-loading">Loading the real-world map…</div>}>
+            <Suspense fallback={<div className="scene-loading">Loading the real-world map…</div>}>
+              <SceneBoundary fallback={<div className="scene-loading">The map could not be loaded. Please try again.</div>}>
+                <RealWorldMap onClose={() => setRealMap(false)} />
+              </SceneBoundary>
+            </Suspense>
+          </ClientOnly>
+        </div>
       ) : (
         <div className="spatial-canvas">
           <ClientOnly fallback={fallback}>
@@ -179,6 +192,9 @@ export function SpatialViewer({
           </ClientOnly>
           {enabled && !unavailable && (
             <div className="scene-controls" aria-label="3D camera controls">
+              <button aria-label="Open real-world map" title="Open real-world map" onClick={() => setRealMap(true)}>
+                <MapIcon size={16} />
+              </button>
               <button aria-label="Expand terrain" onClick={() => host.current?.requestFullscreen()}>
                 <Maximize size={16} />
               </button>
@@ -216,18 +232,34 @@ export function SpatialViewer({
               onClick={() => {
                 setMode(m.id);
                 setCompare(false);
+                setRealMap(false);
               }}
-              aria-pressed={!compare && mode === m.id}
+              aria-pressed={!compare && !realMap && mode === m.id}
             >
               {m.name}
             </button>
           ))}
-          <button onClick={() => setCompare(!compare)} aria-pressed={compare}>
+          <button
+            onClick={() => {
+              setRealMap(true);
+              setCompare(false);
+            }}
+            aria-pressed={realMap}
+          >
+            Real-world map
+          </button>
+          <button
+            onClick={() => {
+              setCompare(!compare);
+              setRealMap(false);
+            }}
+            aria-pressed={compare}
+          >
             Map / contours
           </button>
         </div>
       )}
-      {!compare && (
+      {!compare && !realMap && (
         <div className="scene-layer-controls" aria-label="Map layers">
           {(["buildings", "roads", "water", "rail"] as const).map((k) => (
             <label key={k}>
@@ -249,7 +281,9 @@ export function SpatialViewer({
         <p>
           {compare
             ? "Compare the same map with contours derived from its public elevation dataset. This is a layer comparison, not a measured accuracy assessment."
-            : sceneModes.find((m) => m.id === mode)?.description}
+            : realMap
+              ? "Explore live OpenStreetMap cartography of Innsbruck. Drag to pan, double-click or use the buttons to zoom, and open the map full-screen."
+              : sceneModes.find((m) => m.id === mode)?.description}
         </p>
         <div>
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">

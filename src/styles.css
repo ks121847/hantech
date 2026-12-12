@@ -945,8 +945,8 @@ p {
 }
 .global-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9%;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 7%;
   align-items: center;
 }
 .global-mark {
@@ -2086,7 +2086,7 @@ p {
   text-underline-offset: 3px;
 }
 .map-comparison {
-  height: 460px;
+  height: 680px;
   position: relative;
   overflow: hidden;
   background: var(--secondary);
@@ -2954,10 +2954,10 @@ p {
 .capability-grid.interactive .open ul { max-height: 120px; opacity: 1; }
 .capability-grid.interactive li { display: flex; gap: 8px; align-items: center; font-size: 11px; }
 
-.spatial-canvas { height: 680px; }
-.compact .spatial-canvas, .compact .map-comparison { height: 520px; }
+.spatial-canvas { height: 740px; }
+.compact .spatial-canvas, .compact .map-comparison { height: 560px; }
 
-.globe-frame { height: 460px; }
+.globe-frame { height: 520px; }
 .globe-frame > canvas, .globe-frame > div { width: 100%; height: 100%; }
 .globe-spin {
   position: absolute; top: 10px; right: 10px; z-index: 2; border: 1px solid var(--border);
@@ -2980,9 +2980,9 @@ p {
   .service-feature-media { height: 240px; }
   .capability-grid.interactive > button { min-height: 0; }
   .industry-image { min-height: 380px; }
-  .spatial-canvas { height: 420px; }
-  .compact .spatial-canvas, .compact .map-comparison { height: 340px; }
-  .globe-frame { height: 340px; }
+  .spatial-canvas { height: 500px; }
+  .compact .spatial-canvas, .compact .map-comparison { height: 380px; }
+  .globe-frame { height: min(108vw, 430px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-perspective > img.hero-slide, .industry-image img { transition: opacity 0.2s; transform: none; }
@@ -3021,6 +3021,35 @@ p {
 }
 .spatial-viewer:fullscreen { overflow: auto; }
 .spatial-viewer:fullscreen .spatial-canvas { height: calc(100dvh - 210px); }
+
+.real-world-map { position: relative; width: 100%; height: 100%; background: var(--scene-background); }
+.real-world-leaflet { width: 100%; height: 100%; font-family: inherit; }
+.real-world-map:fullscreen { width: 100vw; height: 100dvh; }
+.real-map-badge {
+  position: absolute; z-index: 800; top: 16px; left: 16px; padding: 8px 11px;
+  background: var(--navy); color: var(--inverse); border-radius: 4px; font-size: 10px;
+  pointer-events: none;
+}
+.real-map-controls {
+  position: absolute; z-index: 800; right: 16px; top: 16px; display: flex;
+  flex-direction: column; gap: 7px;
+}
+.real-map-controls button {
+  width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border);
+  border-radius: 4px; background: var(--background); color: var(--foreground);
+}
+.real-map-controls button:hover { background: var(--accent); }
+.real-map-instruction {
+  position: absolute; z-index: 800; left: 16px; bottom: 16px; display: flex; align-items: center;
+  gap: 8px; max-width: calc(100% - 100px); padding: 7px 10px; border-radius: 3px;
+  background: var(--background); color: var(--muted-foreground); font-size: 9px; pointer-events: none;
+}
+.real-world-map .leaflet-control-attribution { font-size: 9px; }
+@media (max-width: 767px) {
+  .real-map-badge { top: 12px; left: 12px; max-width: calc(100% - 82px); font-size: 9px; }
+  .real-map-controls { top: 12px; right: 12px; }
+  .real-map-instruction { left: 10px; bottom: 24px; font-size: 8px; max-width: calc(100% - 20px); }
+}
 :root { --scene-pole: oklch(0.62 0.14 290); }
 
 /* V2 — profile chart inside the delivery story */

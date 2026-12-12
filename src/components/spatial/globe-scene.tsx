@@ -1,8 +1,9 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useTexture, Html } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef } from "react";
-import { SRGBColorSpace, Vector3, type Group } from "three";
+import { SRGBColorSpace, Vector3, type Group, type PerspectiveCamera } from "three";
 import earth from "../../assets/earth.asset.json";
+import { globeFitDistance } from "../../lib/globe-camera";
 import { sceneColor } from "./palette";
 export const markets = [
   { name: "India", lat: 28.61, lon: 77.21, label: "New Delhi delivery centre" },
@@ -31,21 +32,33 @@ function Earth({
   const ready = useRef(false);
   const group = useRef<Group>(null);
   const target = useRef<Vector3 | null>(null);
-  const { invalidate, camera, controls } = useThree() as any;
+  const flightDistance = useRef(7.4);
+  const { invalidate, camera, controls, size } = useThree() as any;
+  const fitDistance = globeFitDistance(
+    (camera as PerspectiveCamera).fov,
+    size.width / Math.max(1, size.height),
+    R * 1.04,
+  );
   const t = useTexture(earth.url);
   useEffect(() => {
     t.colorSpace = SRGBColorSpace;
     t.anisotropy = 4;
   }, [t]);
   useEffect(() => {
+    camera.position.normalize().multiplyScalar(fitDistance);
+    controls?.update?.();
+    invalidate();
+  }, [fitDistance, camera, controls, invalidate]);
+  useEffect(() => {
     const m = markets.find((x) => x.name === market);
     if (m) {
       const g = group.current;
       const p = latLon(m.lat, m.lon);
       target.current = (g ? g.localToWorld(p) : p).normalize();
+      flightDistance.current = fitDistance;
     }
     invalidate();
-  }, [market, invalidate]);
+  }, [market, fitDistance, invalidate]);
   const arcs = useMemo(() => {
     const home = markets[0]!;
     return markets.slice(1).map((m) => {
@@ -74,7 +87,7 @@ function Earth({
       const dist = cur.length();
       const k = Math.min(1, dt * 2.4);
       const dir = cur.clone().normalize().lerp(target.current, k).normalize();
-      cur.copy(dir.clone().multiplyScalar(dist + (5.4 - dist) * k));
+      cur.copy(dir.clone().multiplyScalar(dist + (flightDistance.current - dist) * k));
       camera.lookAt(0, 0, 0);
       controls?.update?.();
       if (dir.angleTo(target.current) < 0.003) target.current = null;
@@ -142,7 +155,7 @@ export default function GlobeScene({
   onPick: (m: string) => void;
 }) {
   return (
-    <Canvas dpr={[1, 1.5]} frameloop="demand" camera={{ position: [0, 1.2, 6.4], fov: 40 }}>
+    <Canvas dpr={[1, 1.5]} frameloop="demand" camera={{ position: [0, 1.2, 7.4], fov: 40 }}>
       <ambientLight intensity={1.5} />
       <directionalLight position={[5, 3, 5]} intensity={2.2} />
       <Suspense fallback={null}>

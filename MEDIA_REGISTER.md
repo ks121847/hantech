@@ -50,5 +50,5 @@ All app photography is hosted through Lovable Assets. The technical showcase dis
 | src/assets/dales-render.asset.json | Render of the DALES 2 test tile 5080_54470 subsample in the LiDAR viewer, source class colours | DALES 2, MIT licence; labels from the dataset |
 | src/assets/s2-true.asset.json | EOX Sentinel-2 cloudless 2016 (s2cloudless_3857), 3×3 z14 tiles around Innsbruck | CC BY 4.0, “Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)” |
 | src/assets/s2-vari.asset.json | VARI (G−R)/(G+R−B) computed from the s2-true image; visible-band index, not NDVI | Derivative, CC BY 4.0 |
-Derived at runtime (not stored): contours (marching squares), elevation profiles, D8 drainage, GIS layer images drawn from the OSM features in innsbruck-data.
+Derived at runtime (not stored): contours (marching squares), elevation profiles, D8 drainage, GIS layer images drawn from the OSM features in innsbruck-data. The real-world map mode also requests standard raster tiles directly from https://tile.openstreetmap.org/{z}/{x}/{y}.png with visible © OpenStreetMap contributors attribution; no API key is used.
 Not sourced (gaps): licensed survey-drone GLB, rail cutaway model, open-pit mine model, pipeline corridor data, heritage photogrammetry model, matched building point cloud + BIM pair.
